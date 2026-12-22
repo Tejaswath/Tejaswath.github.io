@@ -1,7 +1,7 @@
 import { manual } from '../data/manual';
 import { type Answer, type Hit, ManualSearch, type Passage } from '../lib/search';
 import { loadVectors } from '../lib/vectors';
-import { h, whenNear } from './dom';
+import { calm, h, whenNear } from './dom';
 import { cover, figure } from './figures';
 
 const EXAMPLES = ['thunder hit the station', 'E07', 'how do I make coffee'];
@@ -33,7 +33,7 @@ export function desk(root: HTMLElement) {
   const input = h('input', { id: 'ask', type: 'search', maxlength: 160, autocomplete: 'off', enterkeyhint: 'search', placeholder: 'Symptom, error code or task', value: EXAMPLES[0]!, oninput: () => ask() });
   const verdict = h('p', { class: 'verdict', role: 'status' });
   const examples = EXAMPLES.map((q) =>
-    h('button', { type: 'button', class: 'quiet', onclick: () => {
+    h('button', { type: 'button', onclick: () => {
       input.value = q;
       ask();
     } }, q),
@@ -57,11 +57,10 @@ export function desk(root: HTMLElement) {
 
   root.append(
     h(
-      'div',
-      { class: 'ask' },
-      h('h3', {}, 'Try it'),
-      h('p', {}, 'This small version searches a made-up lighthouse manual.'),
-      h('form', { role: 'search', onsubmit: (e) => e.preventDefault() }, h('label', { for: 'ask' }, 'Search the manual'), input),
+      'form',
+      { class: 'ask', role: 'search', onsubmit: (e) => e.preventDefault() },
+      h('label', { for: 'ask' }, 'Search the manual'),
+      input,
       h('p', { class: 'examples' }, ...examples),
       verdict,
     ),
@@ -80,7 +79,6 @@ export function desk(root: HTMLElement) {
   let current = -1;
   /** Lift a page off the desk, or swap the one that is up. */
   function open(i: number, page: HTMLElement | null) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const old = opened.firstElementChild as HTMLElement | null;
     const from = (n: number, el: HTMLElement) => {
       const [a, b] = [slots[n + 2]!.getBoundingClientRect(), el.getBoundingClientRect()];
@@ -92,7 +90,7 @@ export function desk(root: HTMLElement) {
     }
     if (old && current >= 0) {
       const slot = slots[current + 2]!;
-      const back = calm ? null : old.animate({ transform: from(current, old), opacity: [1, 1, 0] }, { duration: 260, easing: 'cubic-bezier(.4,0,.8,.4)' });
+      const back = calm() ? null : old.animate({ transform: from(current, old), opacity: [1, 1, 0] }, { duration: 260, easing: 'cubic-bezier(.4,0,.8,.4)' });
       const away = () => {
         old.remove();
         slot.classList.remove('up');
@@ -104,7 +102,7 @@ export function desk(root: HTMLElement) {
     if (!page) return;
     opened.append(page);
     slots[i + 2]!.classList.add('up');
-    if (!calm) page.animate({ transform: [from(i, page), 'none'] }, { duration: 620, easing: 'cubic-bezier(.2,.9,.25,1)' });
+    if (!calm()) page.animate({ transform: [from(i, page), 'none'] }, { duration: 620, easing: 'cubic-bezier(.2,.9,.25,1)' });
   }
 
   function ask() {

@@ -1,10 +1,10 @@
 Credits for tejaswath.github.io
 
-Lights on the map: one for each open job SweJobs could place on 22 December 2026.
+Map behind SweJobs: one light for each open job SweJobs could place on 22 December 2026, drawn on real terrain.
 
 Terrain: Terrain Tiles on the Registry of Open Data on AWS, by Mapzen and Tilezen. The notices they ask for are below.
 Lakes: Natural Earth, public domain.
-Grid regions: borders from entsoe-py, MIT licence, below.
+Map in the carbon advisor demo: grid region borders from entsoe-py, MIT licence, below. Simplified.
 
 Harbour: orthophotos from 2009 and 2026, and building records, by the City of Helsinki, Creative Commons Attribution 4.0
 (https://creativecommons.org/licenses/by/4.0/). Cropped, with slightly more contrast. The building outlines are simplified.

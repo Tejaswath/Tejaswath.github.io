@@ -4,9 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tejaswath Barla, AI software engineer</title>
-    <meta name="description" content="AI software engineer at Syft Technologies. I build search tools and AI agents." />
-    <meta name="theme-color" content="#04060d" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="AI software engineer. I build search tools, AI agents and the web apps around them." />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href="https://tejaswath.github.io/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png" />
@@ -14,11 +13,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tejaswath.github.io/" />
     <meta property="og:title" content="Tejaswath Barla, AI software engineer" />
-    <meta property="og:description" content="AI software engineer at Syft Technologies. I build search tools and AI agents." />
+    <meta property="og:description" content="I build search tools, AI agents and the web apps around them." />
     <meta property="og:image" content="https://tejaswath.github.io/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tejaswath Barla, AI software engineer, above city lights at night" />
+    <meta property="og:image:alt" content="Tejaswath Barla, AI software engineer, above a picture of SweJobs on a map at night" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -27,7 +26,6 @@
         "name": "Tejaswath Barla",
         "url": "https://tejaswath.github.io/",
         "jobTitle": "AI Software Engineer",
-        "worksFor": { "@type": "Organization", "name": "Syft Technologies" },
         "alumniOf": [
           { "@type": "CollegeOrUniversity", "name": "Blekinge Institute of Technology" },
           { "@type": "CollegeOrUniversity", "name": "Jawaharlal Nehru Technological University" }
@@ -35,33 +33,66 @@
         "sameAs": ["https://github.com/Tejaswath", "https://www.linkedin.com/in/tejaswath-barla-6752431b8"]
       }
     </script>
+    <script>
+      // Before the first paint, so a saved dark theme never flashes white.
+      document.documentElement.classList.add('js');
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    </script>
     <link rel="stylesheet" href="/src/styles.css" />
-    <noscript><style>.hero { background: url(/night/still.webp) 50% 100% / cover; } .grid-map, .advisor, .desk { display: none !important; }</style></noscript>
   </head>
   <body>
-    <a class="skip" href="#swejobs">Skip to my work</a>
-    <canvas id="night" aria-hidden="true"></canvas>
+    <a class="skip" href="#work">Skip to my work</a>
 
     <header class="bar" id="top">
       <a class="name" href="#top">Tejaswath Barla</a>
       <nav aria-label="Main">
-        <a href="#swejobs">Work</a>
-        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a class="extra" href="#experience">Experience</a>
+        <a class="extra" href="#contact">Contact</a>
         <a href="/Tejaswath-Barla-CV.pdf">CV</a>
-        <a href="mailto:tejaswath009@gmail.com">Email</a>
+        <button type="button" class="theme" id="theme" aria-label="Dark theme" aria-pressed="false" hidden>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" /></svg>
+        </button>
       </nav>
     </header>
 
     <main>
-      <section class="hero" id="hero" aria-label="Introduction">
-        <div class="intro" id="intro">
-          <h1>I’m an AI software engineer at Syft Technologies.</h1>
-          <p class="now">I build search tools and AI agents.</p>
+      <section class="hero" aria-label="Introduction">
+        <h1>AI software engineer</h1>
+        <div class="intro">
+          <p>I build search tools, AI agents and the web apps around them.</p>
+          <p class="links">
+            <a href="mailto:tejaswath009@gmail.com">Email</a>
+            <a href="https://github.com/Tejaswath">GitHub</a>
+            <a href="https://www.linkedin.com/in/tejaswath-barla-6752431b8">LinkedIn</a>
+          </p>
         </div>
       </section>
 
-      <section class="work jobs" id="swejobs" aria-labelledby="swejobs-title">
-        <div class="lead">
+      <section class="project" id="work" aria-labelledby="swejobs-title">
+        <div class="night" id="night">
+          <picture class="off">
+            <source media="(max-width: 700px)" srcset="/map/lights-off-tall.webp" />
+            <img src="/map/lights-off.webp" width="2480" height="1320" alt="" fetchpriority="high" />
+          </picture>
+          <picture class="on">
+            <source media="(max-width: 700px)" srcset="/map/lights-on-tall.webp" />
+            <img src="/map/lights-on.webp" width="2480" height="1320" alt="" />
+          </picture>
+          <a class="window" href="https://swejobs.vercel.app">
+            <span class="address">swejobs.vercel.app</span>
+            <picture>
+              <source media="(max-width: 700px)" srcset="/shots/swejobs-phone.webp" width="780" height="1688" />
+              <img class="by-day" src="/shots/swejobs.webp" width="1920" height="1216" alt="The SweJobs home page: “Software jobs in Sweden you can actually apply to”, beside a list of the newest roles." />
+            </picture>
+            <picture>
+              <source media="(max-width: 700px)" srcset="/shots/swejobs-phone-dark.webp" width="780" height="1688" />
+              <img class="by-night" src="/shots/swejobs-dark.webp" width="1920" height="1216" loading="lazy" alt="The SweJobs home page in its dark theme." />
+            </picture>
+          </a>
+          <p class="note">Each light is an open job.</p>
+        </div>
+        <div class="split">
           <h2 id="swejobs-title">SweJobs</h2>
           <div class="text">
             <p>A job board for software roles in Sweden. It checks every ad for requirements such as fluent Swedish, citizenship or years of experience, and shows junior-friendly roles first.</p>
@@ -71,94 +102,124 @@
               <a href="https://swejobs.vercel.app">Open SweJobs</a>
               <a href="https://github.com/Tejaswath/swejobs">Code on GitHub</a>
             </p>
+            <details>
+              <summary>How it works</summary>
+              <ul>
+                <li>A Python worker reads official public feeds only: the job API of Sweden’s employment service, Arbeitnow, and company boards on Teamtailor, Greenhouse, Lever, Ashby, Workday and SmartRecruiters.</li>
+                <li>It reads each ad, in Swedish or English, for deadlines, years of experience, language, citizenship and visa sponsorship, and merges duplicates.</li>
+                <li>Signed-in users can track their applications and save jobs from other sites with a Chrome extension.</li>
+                <li>Applications, CVs and contacts are private to each user. The database enforces it, not only the app.</li>
+              </ul>
+            </details>
           </div>
-        </div>
-        <div class="shots">
-          <img class="wide" src="/shots/swejobs.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="The Explore page of SweJobs: a search field, filters for place and topic, three top picks, and a list of new roles beside one that is open." />
-          <img class="phone" src="/shots/swejobs-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The same page on a phone." />
         </div>
       </section>
 
-      <section class="work carbon" id="carbon" aria-labelledby="carbon-title">
-        <div class="lead">
+      <section class="project row" id="manuals" aria-labelledby="manuals-title">
+        <div class="text">
+          <h2 id="manuals-title">Search for service manuals</h2>
+          <p>My work at Syft Technologies. Field service engineers type a symptom, an error code or a task, and get the right section of the technical manuals, linked to the exact page.</p>
+          <p>When the manuals don’t cover a question, it says so.</p>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>Keyword search and semantic search each find candidates, then a reranking model puts the best sections first.</li>
+              <li>It reads tables too, and pictures with a local vision model.</li>
+              <li>I also wrote the evaluation protocol, which compares frontier models with smaller ones that run locally.</li>
+              <li>The small version on this page follows the same steps and runs in your browser.</li>
+            </ul>
+          </details>
+        </div>
+        <figure>
+          <div class="panel desk" id="desk"></div>
+          <figcaption>A small version to try. The lighthouse manual is made up.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project row" id="carbon" aria-labelledby="carbon-title">
+        <div class="text">
           <h2 id="carbon-title">Carbon-Aware Compute Advisor</h2>
-          <div class="text">
-            <p>An agent that chooses where a heavy computing job should run. If the local power grid is over its carbon limit, it finds a cleaner region in the Nordics and asks a manager before moving the job.</p>
-            <p class="made">Python, LangGraph, FastAPI, PostgreSQL, Azure</p>
-            <p class="links"><a href="https://github.com/Tejaswath/carbon-aware-advisor">Code on GitHub</a></p>
-          </div>
+          <p>An agent that chooses where a heavy computing job should run. If the local power grid is over its carbon limit, it finds a cleaner region in the Nordics and asks a manager before moving the job.</p>
+          <p class="made">Python, LangGraph, FastAPI, PostgreSQL, Azure</p>
+          <p class="links"><a href="https://github.com/Tejaswath/carbon-aware-advisor">Code on GitHub</a></p>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>LangGraph runs the steps. A decision that waits for a manager is saved in PostgreSQL, so it survives a server restart.</li>
+              <li>The OpenAI API writes a short summary of each decision. If it isn’t available, a template is used instead.</li>
+              <li>Decisions and estimated emissions can be exported as CSV.</li>
+            </ul>
+          </details>
         </div>
-        <div class="grid-map" id="grid-map"></div>
-        <div class="advisor" id="advisor">
-          <h3>Try it</h3>
-          <p>Example: a 500 kWh job is waiting in Stockholm, where the grid is at 75 g of CO<sub>2</sub> per kWh. The limit is 40 g. Luleå is at 25 g.</p>
-          <div id="advisor-try"></div>
-        </div>
+        <figure>
+          <div class="panel advisor" id="advisor"></div>
+          <figcaption>A small version of the approval step, with the project’s demo numbers.</figcaption>
+        </figure>
       </section>
 
-      <section class="work thesis" id="thesis" aria-labelledby="thesis-title">
-        <div class="lead">
+      <section class="project" id="thesis" aria-labelledby="thesis-title">
+        <div class="split">
           <h2 id="thesis-title">Master’s thesis</h2>
           <div class="text">
             <p>I compared CNN and Transformer models that mark which buildings changed between two aerial photos of the same place.</p>
-            <p>BIT, a Transformer, scored 0.737 IoU. EfficientNet-B0, a CNN, scored 0.718 with 64% fewer parameters. On a dataset they weren’t trained on, the scores collapsed.</p>
+            <p>BIT, a Transformer, scored 0.737 IoU, where 1 is a perfect match. EfficientNet-B0, a CNN, scored 0.718 with 64% fewer parameters. On a dataset they weren’t trained on, the scores collapsed.</p>
             <p class="made">Python, PyTorch</p>
             <p class="links"><a href="https://bth.diva-portal.org/smash/record.jsf?pid=diva2:2054014">Thesis on DiVA</a></p>
           </div>
         </div>
-        <figure class="compare" id="compare">
+        <figure>
           <div class="pair" id="pair">
-            <img src="/photos/harbour-2026.webp" srcset="/photos/harbour-2026-small.webp 1200w, /photos/harbour-2026.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="The same peninsula in 2026, filled with city blocks, streets and parks." />
-            <img class="before" src="/photos/harbour-2009.webp" srcset="/photos/harbour-2009-small.webp 1200w, /photos/harbour-2009.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Jätkäsaari in Helsinki from above in 2009: an empty container harbour." />
+            <img src="/photos/harbour-2026.webp" srcset="/photos/harbour-2026-small.webp 1200w, /photos/harbour-2026.webp 2400w" sizes="(max-width: 1368px) 91vw, 1240px" width="2400" height="1350" loading="lazy" decoding="async" alt="The same peninsula in 2026, filled with city blocks, streets and parks." />
+            <img class="before" src="/photos/harbour-2009.webp" srcset="/photos/harbour-2009-small.webp 1200w, /photos/harbour-2009.webp 2400w" sizes="(max-width: 1368px) 91vw, 1240px" width="2400" height="1350" loading="lazy" decoding="async" alt="Jätkäsaari in Helsinki from above in 2009: an empty container harbour." />
           </div>
           <figcaption>Drag to compare. New buildings are outlined from the City of Helsinki’s records, not by my models.</figcaption>
         </figure>
       </section>
 
-      <section class="work syft" id="syft" aria-labelledby="syft-title">
-        <div class="lead">
-          <h2 id="syft-title">Syft Technologies</h2>
-          <div class="text">
-            <p>My current job. I build search for field service engineers. They type a symptom, an error code or a task, and get the right section of the technical manuals, linked to the exact page.</p>
-            <p>It combines keyword search, semantic search and a reranking model. When the manuals don’t cover a question, it says so.</p>
-          </div>
-        </div>
-        <div class="desk" id="desk"></div>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div class="text">
-          <dl>
-            <div><dt>Since October 2026</dt><dd>AI Software Engineer, Syft Technologies (remote)</dd></div>
-            <div><dt>2024 to 2026</dt><dd>MSc in Computer Science, Blekinge Institute of Technology</dd></div>
-            <div><dt>2020 to 2023</dt><dd>BTech in Computer Science, Jawaharlal Nehru Technological University</dd></div>
-          </dl>
-          <dl>
-            <div><dt>Languages</dt><dd>Python, TypeScript, SQL</dd></div>
-            <div><dt>AI</dt><dd>RAG, embeddings, vector search, hybrid search (BM25), rerankers, Ollama, LangGraph, PyTorch, scikit-learn</dd></div>
-            <div><dt>Software</dt><dd>FastAPI, React, PostgreSQL, pytest</dd></div>
-            <div><dt>Cloud</dt><dd>Microsoft Azure, Docker, GitHub Actions</dd></div>
-          </dl>
-        </div>
+      <section class="facts" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol class="time">
+          <li>
+            <span class="when">Oct 2026 to now</span>
+            <div><h3>AI Software Engineer</h3><p>Syft Technologies, remote</p></div>
+          </li>
+        </ol>
+        <h2>Education</h2>
+        <ol class="time">
+          <li>
+            <span class="when">2024 to 2026</span>
+            <div><h3>MSc in Computer Science</h3><p>Blekinge Institute of Technology</p></div>
+          </li>
+          <li>
+            <span class="when">2020 to 2023</span>
+            <div><h3>BTech in Computer Science</h3><p>Jawaharlal Nehru Technological University</p></div>
+          </li>
+        </ol>
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Python, TypeScript, SQL</dd></div>
+          <div><dt>AI</dt><dd>RAG, embeddings, vector search, hybrid search (BM25), rerankers, Ollama, LangGraph, PyTorch, scikit-learn</dd></div>
+          <div><dt>Software</dt><dd>FastAPI, React, PostgreSQL, pytest</dd></div>
+          <div><dt>Cloud</dt><dd>Microsoft Azure, Docker, GitHub Actions</dd></div>
+        </dl>
       </section>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-text">
-          <h2 id="contact-title">Contact</h2>
-          <p class="mail"><a href="mailto:tejaswath009@gmail.com">tejaswath009@gmail.com</a></p>
+        <h2 id="contact-title">Contact</h2>
+        <div class="reach">
+          <p class="mail"><a href="mailto:tejaswath009@gmail.com">tejaswath009@gmail.com</a><button type="button" id="copy" hidden>Copy</button></p>
           <p class="links">
             <a href="https://www.linkedin.com/in/tejaswath-barla-6752431b8">LinkedIn</a>
             <a href="https://github.com/Tejaswath">GitHub</a>
             <a href="/Tejaswath-Barla-CV.pdf">CV (PDF)</a>
           </p>
         </div>
-        <footer class="foot">
-          <p>Aerial photos and building records: City of Helsinki, CC BY 4.0. <a href="/credits.txt">All credits</a></p>
-          <button type="button" class="quiet" id="pause" hidden>Pause motion</button>
-        </footer>
       </section>
     </main>
+
+    <footer class="foot">
+      <p>Aerial photos and building records: City of Helsinki, CC BY 4.0. <a href="/credits.txt">All credits</a></p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
