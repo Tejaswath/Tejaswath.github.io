@@ -1,12 +1,11 @@
 """Turns an export of open SweJobs roles into the lights on the map.
 
-Usage: python scripts/make-places.py jobs.json 2026-12-22      (needs Pillow)
+Usage: python scripts/make-places.py jobs.json      (needs Pillow)
 
 A light goes near the city named in the ad, not at the employer's address. The spread around each
 city is random but repeatable, and lights that would land in water are moved.
 """
 import json, math, random, re, sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image
@@ -43,8 +42,7 @@ def on_map(lon, lat):
     return k * math.cos(lat) * math.sin(lon - lon0), k * (math.cos(lat0) * math.sin(lat) - math.sin(lat0) * math.cos(lat) * math.cos(lon - lon0))
 
 
-def main(source, day):
-    noon = datetime.fromisoformat(day).replace(hour=12, tzinfo=timezone.utc)
+def main(source):
     jobs = [j for j in json.loads(Path(source).read_text('utf8')) if j['is_target_role'] and 'country:SE' in (j['reason_codes'] or [])]
     ground = Image.open(ROOT / 'public/night/ground.webp').convert('L')
     chance = random.Random(7)
@@ -54,8 +52,8 @@ def main(source, day):
 
     where = [city_of(j['municipality'] or '') for j in jobs]
     middles = [on_map(lon, lat) for _, lon, lat, *_ in CITIES]
-    roles = []
-    for job, city in zip(jobs, where):
+    lights = []
+    for city in where:
         if city is None:
             continue
         spread = 2 + 1.35 * math.sqrt(where.count(city))
@@ -63,16 +61,12 @@ def main(source, day):
             x, y = (m + chance.gauss(0, spread) * (1 + attempt / 60) for m in middles[city])
             if land(x, y):
                 break
-        published = job.get('published_at')
-        age = max(0, (noon - datetime.fromisoformat(published.replace('Z', '+00:00'))).days) if published else -1
-        title = re.sub(r'\s+', ' ', job['headline']).strip()
-        roles.append([round(x, 1), round(y, 1), city, age, title if len(title) <= 80 else title[:78].rstrip() + '…'])
+        lights.append([round(x, 1), round(y, 1)])
 
     cities = [[c[0], round(x, 1), round(y, 1), where.count(i)] for i, (c, (x, y)) in enumerate(zip(CITIES, middles))]
-    out = {'day': day, 'total': len(jobs), 'cities': cities, 'roles': roles}
-    (ROOT / 'src/data/places.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), 'utf8')
-    print(f'{len(roles)} of {len(jobs)} roles placed. No known city:', sorted({j['municipality'] or '' for j, c in zip(jobs, where) if c is None}))
+    (ROOT / 'src/data/places.json').write_text(json.dumps({'cities': cities, 'lights': lights}, ensure_ascii=False, separators=(',', ':')), 'utf8')
+    print(f'{len(lights)} of {len(jobs)} jobs placed')
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    main(sys.argv[1])

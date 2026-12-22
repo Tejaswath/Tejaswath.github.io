@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { manual } from '../src/data/manual';
 import { ManualSearch, type Mode, stem } from '../src/lib/search';
 import { vectorsFrom } from '../src/lib/vectors';
-import { testScores } from '../src/data/scores';
 import { heldOut, tuned, uncovered } from './manual-questions';
 
 const file = (name: string) => fs.readFileSync(new URL(`../public/data/${name}`, import.meta.url));
@@ -12,11 +11,9 @@ const search = new ManualSearch(manual, vectors);
 const firstRight = (set: [string, number][], mode: Mode) => set.filter(([q, page]) => search.search(q, mode).hits[0]?.passage.page === page).length;
 
 describe('manual search', () => {
-  it('scores what the page says it scores on the questions kept aside', () => {
-    expect(heldOut).toHaveLength(testScores.questions);
-    expect(firstRight(heldOut, 'words')).toBe(testScores.words);
-    expect(firstRight(heldOut, 'meaning')).toBe(testScores.meaning);
-    expect(firstRight(heldOut, 'both')).toBe(testScores.both);
+  it('puts the right page first for 28 of 30 questions kept aside, more than words or meaning alone', () => {
+    expect(heldOut).toHaveLength(30);
+    expect((['words', 'meaning', 'both'] as const).map((mode) => firstRight(heldOut, mode))).toEqual([21, 23, 28]);
   });
 
   it('puts the right page in the top three for nearly every question', () => {

@@ -13,28 +13,6 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
   return el;
 }
 
-/** A row of choices where exactly one is on. Real radio buttons, so arrow keys work. */
-export function choices<T extends string>(name: string, legend: string, options: [value: T, label: string][], start: T, onpick: (value: T) => void) {
-  const set = h('fieldset', { class: 'choices' }, h('legend', {}, legend));
-  for (const [value, label] of options) {
-    set.append(
-      h(
-        'label',
-        {},
-        h('input', { type: 'radio', name, value, checked: value === start, onchange: () => onpick(value) }),
-        h('span', {}, label),
-      ),
-    );
-  }
-  return {
-    el: set,
-    set(value: T) {
-      const input = set.querySelector<HTMLInputElement>(`input[value="${value}"]`);
-      if (input) input.checked = true;
-    },
-  };
-}
-
 /** Run once, the first time an element comes within half a screen of the window. */
 export function whenNear(el: Element, run: () => void) {
   const watch = new IntersectionObserver(

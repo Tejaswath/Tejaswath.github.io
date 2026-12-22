@@ -3,17 +3,15 @@ import type { Rect } from './night/math';
 import { Night } from './night/night';
 import type { Stop } from './night/path';
 import { dawnView, gridView, heroView, horizon, jobsView } from './night/views';
-import { advisor, gridOnMap } from './ui/advisor';
+import { advisor } from './ui/advisor';
 import { compare } from './ui/compare';
-import { lightsOnMap, type Places } from './ui/lights';
 import { desk } from './ui/manual';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const topOf = (el: HTMLElement) => el.getBoundingClientRect().top + scrollY;
 
-const grid = gridOnMap($('grid-map'));
-advisor($('advisor-try'), grid.show);
-compare($('compare'), $('pair'));
+const choice = advisor($('advisor-try'), $('grid-map'));
+compare($('pair'));
 desk($('desk'));
 
 /** Where the camera stands along the page. Measured again whenever the layout changes. */
@@ -56,14 +54,18 @@ function stops(): Stop[] {
 /** True while something solid covers the whole window. */
 const covered = () => scrollY > topOf($('thesis')) && scrollY + innerHeight < topOf($('contact'));
 
+interface Places {
+  cities: [name: string, x: number, y: number, jobs: number][];
+  lights: [x: number, y: number][];
+}
+
 async function begin() {
   const places = (await (await fetch(placesUrl)).json()) as Places;
-  const lights = places.roles.map(([x, y], i) => ({ x, y, size: 1.5 + ((i * 7919) % 997) ** 3 / 997 ** 3 * 2.4, seed: ((i * 104729) % 9973) / 9973 }));
+  const lights = places.lights.map(([x, y], i) => ({ x, y, size: 1.5 + ((i * 7919) % 997) ** 3 / 997 ** 3 * 2.4, seed: ((i * 104729) % 9973) / 9973 }));
   const glows = places.cities.map(([, x, y, jobs]) => ({ x, y, lights: jobs }));
   const night = await Night.start($<HTMLCanvasElement>('night'), lights, glows, stops, covered);
   document.documentElement.classList.add('has-night');
-  lightsOnMap($('hero'), $('cities'), night, places);
-  grid.connect(night);
+  choice.connect(night);
 
   const pause = $<HTMLButtonElement>('pause');
   pause.hidden = matchMedia('(prefers-reduced-motion: reduce)').matches;

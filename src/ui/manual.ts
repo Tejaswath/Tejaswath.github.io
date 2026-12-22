@@ -1,11 +1,10 @@
 import { manual } from '../data/manual';
-import { testScores } from '../data/scores';
 import { type Answer, type Hit, ManualSearch, type Passage } from '../lib/search';
 import { loadVectors } from '../lib/vectors';
 import { h, whenNear } from './dom';
 import { cover, figure } from './figures';
 
-const EXAMPLES = ['thunder hit the station', 'E07', 'is there an elevator', 'how do I make coffee'];
+const EXAMPLES = ['thunder hit the station', 'E07', 'how do I make coffee'];
 /** A page is drawn at this width and scaled to fit wherever it lies. */
 const PAGE = 360;
 
@@ -46,7 +45,7 @@ export function desk(root: HTMLElement) {
       slot.classList.add('can-open');
       slot.addEventListener('click', () => {
         input.value = '';
-        say(`Page ${manual[i - 2]!.page}, opened by hand.`);
+        say(`Page ${manual[i - 2]!.page}.`);
         shine(() => 0.32);
         open(i - 2, sheet(manual[i - 2]!));
       });
@@ -55,18 +54,16 @@ export function desk(root: HTMLElement) {
   });
   const table = h('div', { class: 'table', 'aria-hidden': true }, ...slots);
   const opened = h('div', { class: 'opened' });
-  const { questions, words, meaning, both } = testScores;
 
   root.append(
     h(
       'div',
       { class: 'ask' },
-      h('h3', {}, 'Try a small version'),
-      h('p', {}, 'I made up a manual, for a lighthouse that doesn’t exist.'),
-      h('form', { role: 'search', onsubmit: (e) => e.preventDefault() }, h('label', { for: 'ask' }, 'What do you need?'), input),
+      h('h3', {}, 'Try it'),
+      h('p', {}, 'This small version searches a made-up lighthouse manual.'),
+      h('form', { role: 'search', onsubmit: (e) => e.preventDefault() }, h('label', { for: 'ask' }, 'Search the manual'), input),
       h('p', { class: 'examples' }, ...examples),
       verdict,
-      h('p', { class: 'measured' }, `On ${questions} test questions it was not tuned on, matching words alone put the right page first ${words} times, meaning alone ${meaning} times, and both together ${both} times.`),
     ),
     h('div', { class: 'surface' }, table, opened),
   );
@@ -112,7 +109,7 @@ export function desk(root: HTMLElement) {
 
   function ask() {
     if (!input.value.trim()) {
-      say('Every page is on the desk. Ask for one.');
+      say('Type a question, or pick an example.');
       shine(() => 0.8);
       open(-1, null);
       return;
@@ -133,7 +130,7 @@ export function desk(root: HTMLElement) {
       search = new ManualSearch(manual, await loadVectors());
       ready = true;
     } catch {
-      say('Matching by meaning didn’t load, so this only counts words.');
+      // Without that table it still finds pages, by counting words.
     }
     ask();
   });
@@ -143,9 +140,8 @@ function tell({ found, hits }: Answer): string {
   if (found === 'none') return 'The manual doesn’t cover that.';
   const { passage, links } = hits[0]!;
   const near = links.filter((l) => !l.same && l.strength >= 0.43).slice(0, 2);
-  const quote = (words: string[]) => words.map((w) => `“${w}”`).join(' and ');
-  const why = near.length ? ` You wrote ${quote(near.map((l) => l.asked))}, the manual says ${quote(near.map((l) => l.found))}.` : '';
-  return (found === 'yes' ? `Page ${passage.page} has it.` : `I’m not sure the manual covers that. Page ${passage.page} comes closest.`) + why;
+  const why = near.length ? ` It matched ${near.map((l) => `“${l.asked}” to “${l.found}”`).join(' and ')}.` : '';
+  return (found === 'yes' ? `Found on page ${passage.page}.` : `Not sure. The closest is page ${passage.page}.`) + why;
 }
 
 /** The page again, with the words that led to it marked. */

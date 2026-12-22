@@ -1,6 +1,6 @@
 Credits for tejaswath.github.io
 
-Jobs on the map: ads collected by SweJobs, as they were on 22 December 2026.
+Lights on the map: one for each open job SweJobs could place on 22 December 2026.
 
 Terrain: Terrain Tiles on the Registry of Open Data on AWS, by Mapzen and Tilezen. The notices they ask for are below.
 Lakes: Natural Earth, public domain.

@@ -95,15 +95,8 @@ describe('the camera path', () => {
 });
 
 describe('the lights', () => {
-  it('are all on the map, in a known city, with counts that add up', () => {
-    const counts = places.cities.map(() => 0);
-    for (const [x, y, c, age, title] of places.roles as [number, number, number, number, string][]) {
-      expect(x > BOX.left && x < BOX.right && y > BOX.bottom && y < BOX.top).toBe(true);
-      expect(age).toBeGreaterThanOrEqual(-1);
-      expect(title.length).toBeGreaterThan(0);
-      counts[c]!++;
-    }
-    expect(counts).toEqual(places.cities.map((c) => c[3]));
-    expect(places.roles.length).toBeLessThanOrEqual(places.total);
+  it('are all on the map, one for every job counted in a city', () => {
+    for (const [x, y] of places.lights as [number, number][]) expect(x > BOX.left && x < BOX.right && y > BOX.bottom && y < BOX.top).toBe(true);
+    expect(places.lights).toHaveLength(places.cities.reduce((sum, c) => sum + (c[3] as number), 0));
   });
 });
