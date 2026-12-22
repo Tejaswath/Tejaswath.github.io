@@ -1,155 +1,154 @@
+import first from '../data/first.json';
 import { manual } from '../data/manual';
-import { type Answer, type Hit, ManualSearch, type Passage } from '../lib/search';
+import { type Answer, type Hit, ManualSearch, type Mode, type Passage } from '../lib/search';
 import { loadVectors } from '../lib/vectors';
-import { calm, h, whenNear } from './dom';
-import { cover, figure } from './figures';
+import { calm, h, s, whenNear } from './dom';
+import { figure } from './figures';
 
-const EXAMPLES = ['thunder hit the station', 'E07', 'how do I make coffee'];
-/** A page is drawn at this width and scaled to fit wherever it lies. */
-const PAGE = 360;
+const EXAMPLES = [first.question, 'E07', 'how do I make coffee'];
+/** The answer to the first example, worked out beforehand so that it's there from the start. */
+const OPENING: Answer = { found: first.found as Answer['found'], hits: first.hits.map(({ page, ...hit }) => ({ ...hit, passage: manual.find((p) => p.page === page)! })) };
+const MODES: [Mode, string][] = [['both', 'Both'], ['words', 'Words'], ['meaning', 'Meaning']];
+const SHOWN = 4;
+/** Two words this close count as a match worth pointing out. */
+const CLOSE = 0.43;
 
-const drawn = (tag: 'div' | 'span', cls: string, svg: string) => {
-  const el = h(tag, { class: cls });
-  el.innerHTML = svg;
-  return el;
-};
-
-function sheet(p: Passage, text: Child[] = [p.text], title: Child[] = [p.title]) {
-  return h('div', { class: 'sheet' }, h('p', { class: 'running' }, 'Lilla Glimt'), h('h4', {}, ...title), drawn('div', 'figure', figure(p.page)), h('p', { class: 'body' }, ...text), h('p', { class: 'folio' }, String(p.page)));
-}
 type Child = Node | string;
 
-const front = () => h('div', { class: 'sheet cover' }, h('h4', {}, 'Lilla Glimt'), h('p', { class: 'body' }, 'Keeper’s manual'), drawn('div', 'figure', cover));
-const contents = () =>
-  h('div', { class: 'sheet contents' }, h('h4', {}, 'Contents'), h('ol', {}, ...manual.map((p) => h('li', {}, h('span', {}, p.title), h('span', {}, String(p.page))))));
-const notes = () => h('div', { class: 'sheet notes' }, h('h4', {}, 'Notes'), h('div', { class: 'rules' }));
-
-/** A manual on a desk. Ask it something and the page with the answer comes forward. */
-export function desk(root: HTMLElement) {
-  // Counting words works at once. Meaning needs a table that loads when someone gets close.
-  let search = new ManualSearch(manual, () => null);
-  let ready = false;
-
-  const input = h('input', { id: 'ask', type: 'search', maxlength: 160, autocomplete: 'off', enterkeyhint: 'search', placeholder: 'Symptom, error code or task', value: EXAMPLES[0]!, oninput: () => ask() });
-  const verdict = h('p', { class: 'verdict', role: 'status' });
-  const examples = EXAMPLES.map((q) =>
-    h('button', { type: 'button', onclick: () => {
-      input.value = q;
-      ask();
-    } }, q),
-  );
-  const slots = [front(), contents(), ...manual.map((p) => sheet(p)), notes()].map((page, i) => {
-    const slot = h('div', { class: 'slot' }, page);
-    slot.style.setProperty('--turn', `${(((i * 47) % 11) - 5) * 0.14}deg`);
-    if (i >= 2 && i < 2 + manual.length) {
-      slot.classList.add('can-open');
-      slot.addEventListener('click', () => {
-        input.value = '';
-        say(`Page ${manual[i - 2]!.page}.`);
-        shine(() => 0.32);
-        open(i - 2, sheet(manual[i - 2]!));
-      });
-    }
-    return slot;
-  });
-  const table = h('div', { class: 'table', 'aria-hidden': true }, ...slots);
-  const opened = h('div', { class: 'opened' });
-
-  root.append(
-    h(
-      'form',
-      { class: 'ask', role: 'search', onsubmit: (e) => e.preventDefault() },
-      h('label', { for: 'ask' }, 'Search the manual'),
-      input,
-      h('p', { class: 'examples' }, ...examples),
-      verdict,
-    ),
-    h('div', { class: 'surface' }, table, opened),
-  );
-
-  const say = (s: string) => (verdict.textContent = s);
-  const shine = (light: (i: number) => number) => slots.forEach((slot, i) => slot.style.setProperty('--shade', String(1 - light(i - 2))));
-
-  const fit = () => {
-    const slot = slots[0]!;
-    table.style.setProperty('--scale', String(slot.clientWidth / PAGE));
-  };
-  new ResizeObserver(fit).observe(table);
-
-  let current = -1;
-  /** Lift a page off the desk, or swap the one that is up. */
-  function open(i: number, page: HTMLElement | null) {
-    const old = opened.firstElementChild as HTMLElement | null;
-    const from = (n: number, el: HTMLElement) => {
-      const [a, b] = [slots[n + 2]!.getBoundingClientRect(), el.getBoundingClientRect()];
-      return `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`;
-    };
-    if (i === current && page && old) {
-      old.replaceWith(page);
-      return;
-    }
-    if (old && current >= 0) {
-      const slot = slots[current + 2]!;
-      const back = calm() ? null : old.animate({ transform: from(current, old), opacity: [1, 1, 0] }, { duration: 260, easing: 'cubic-bezier(.4,0,.8,.4)' });
-      const away = () => {
-        old.remove();
-        slot.classList.remove('up');
-      };
-      if (back) back.onfinish = away;
-      else away();
-    }
-    current = page ? i : -1;
-    if (!page) return;
-    opened.append(page);
-    slots[i + 2]!.classList.add('up');
-    if (!calm()) page.animate({ transform: [from(i, page), 'none'] }, { duration: 620, easing: 'cubic-bezier(.2,.9,.25,1)' });
-  }
-
-  function ask() {
-    if (!input.value.trim()) {
-      say('Type a question, or pick an example.');
-      shine(() => 0.8);
-      open(-1, null);
-      return;
-    }
-    const result = search.search(input.value, ready ? 'both' : 'words', manual.length);
-    const best = result.found === 'none' ? null : result.hits[0]!;
-    say(tell(result));
-    const top = result.hits[0]?.score || 1;
-    const fits = new Map(result.hits.map((hit) => [manual.indexOf(hit.passage), hit.score / top]));
-    shine((i) => (best ? 0.15 + 0.65 * Math.max(0, fits.get(i) ?? 0) ** 3 : 0.1));
-    if (best) open(manual.indexOf(best.passage), marked(best));
-    else open(-1, null);
-  }
-
-  shine(() => 0.8);
-  whenNear(root, async () => {
-    try {
-      search = new ManualSearch(manual, await loadVectors());
-      ready = true;
-    } catch {
-      // Without that table it still finds pages, by counting words.
-    }
-    ask();
-  });
+function leaf(p: Passage, title: Child[], text: Child[]) {
+  const drawing = h('div', { class: 'figure' });
+  drawing.innerHTML = figure(p.page);
+  return h('article', { class: 'leaf' }, h('p', { class: 'running' }, 'Lighthouse manual'), h('h3', {}, ...title), drawing, h('p', { class: 'body' }, ...text), h('p', { class: 'folio' }, String(p.page)));
 }
 
-function tell({ found, hits }: Answer): string {
-  if (found === 'none') return 'The manual doesn’t cover that.';
-  const { passage, links } = hits[0]!;
-  const near = links.filter((l) => !l.same && l.strength >= 0.43).slice(0, 2);
-  const why = near.length ? ` It matched ${near.map((l) => `“${l.asked}” to “${l.found}”`).join(' and ')}.` : '';
-  return (found === 'yes' ? `Found on page ${passage.page}.` : `Not sure. The closest is page ${passage.page}.`) + why;
-}
-
-/** The page again, with the words that led to it marked. */
-function marked({ passage, links }: Hit): HTMLElement {
-  const found = new Set(links.filter((l) => l.same || l.strength >= 0.43).map((l) => l.found));
-  const mark = (s: string) => {
-    const parts = s.split(/([a-zåäöéü\d-]+)/i);
+/** A page of the manual, with the words that led to it marked. */
+function marked({ passage, links }: Hit) {
+  const found = new Set(links.filter((l) => l.same || l.strength >= CLOSE).map((l) => l.found));
+  const mark = (words: string) => {
+    const parts = words.split(/([a-zåäöéü\d-]+)/i);
     const hit = (i: number) => found.has((parts[i] ?? '').toLowerCase());
     // Words next to each other share one mark.
     return parts.map((part, i) => (hit(i) || (part === ' ' && hit(i - 1) && hit(i + 1)) ? h('mark', {}, part) : part));
   };
-  return sheet(passage, mark(passage.text), mark(passage.title));
+  return leaf(passage, mark(passage.title), mark(passage.text));
+}
+
+/** Search a made-up manual and see how the pages were ranked: by the words they share, by meaning, or both. */
+export function desk(root: HTMLElement) {
+  // Counting words works at once. Meaning needs a table that loads when someone gets close.
+  let search = new ManualSearch(manual, () => null);
+  let ready = false;
+  let mode: Mode = 'both';
+  let picked: number | null = null;
+
+  const input = h('input', { id: 'ask', type: 'search', maxlength: 160, autocomplete: 'off', enterkeyhint: 'search', 'aria-label': 'Search the manual', placeholder: 'Symptom, error code or task', value: EXAMPLES[0]!, oninput: () => ask() });
+  const modes = MODES.map(([value, label]) =>
+    h('button', { type: 'button', 'aria-pressed': String(value === mode), onclick: () => {
+      by(value);
+      ask();
+    } }, label),
+  );
+  const by = (value: Mode) => {
+    mode = value;
+    modes.forEach((b, i) => b.setAttribute('aria-pressed', String(MODES[i]![0] === mode)));
+  };
+  const examples = EXAMPLES.map((q) =>
+    h('button', { type: 'button', class: 'press', 'aria-pressed': 'false', onclick: () => {
+      input.value = q;
+      ask();
+    } }, q),
+  );
+  const lens = s('svg', { viewBox: '0 0 18 18', 'aria-hidden': 'true' }, s('circle', { cx: 7.75, cy: 7.75, r: 5.25 }), s('path', { d: 'M11.75 11.75l4 4' }));
+  const verdict = h('p', { class: 'verdict' });
+  const why = h('p', { class: 'why' });
+  const list = h('div', { class: 'hits' });
+  const page = h('div', { class: 'page' });
+
+  root.append(
+    h('form', { class: 'ask', role: 'search', onsubmit: (e) => e.preventDefault() }, h('label', { class: 'field' }, lens, input), h('div', { class: 'modes', role: 'group', 'aria-label': 'Search by' }, ...modes)),
+    h('div', { class: 'examples' }, ...examples),
+    h('div', { class: 'search' }, h('div', { class: 'ranked' }, h('div', { role: 'status' }, verdict, why), list), page),
+  );
+
+  /** One row per page of the manual, kept so a row can slide to its new place. */
+  const rows = new Map<number, HTMLButtonElement>();
+  const gauge = (name: string) => h('span', { class: 'gauge' }, name, h('i'));
+  const row = ({ passage }: Hit) => {
+    let button = rows.get(passage.page);
+    if (!button) {
+      button = h('button', { type: 'button', class: 'hit', onclick: () => {
+        picked = passage.page;
+        ask();
+      } }, h('span', {}, passage.title), gauge('Words'), gauge('Meaning'));
+      rows.set(passage.page, button);
+    }
+    return button;
+  };
+
+  let open = -1;
+  function show(el: HTMLElement, number: number) {
+    page.replaceChildren(el);
+    if (number !== open && !calm()) el.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 260, easing: 'ease-out' });
+    open = number;
+  }
+
+  function ask() {
+    const empty = !input.value.trim();
+    examples.forEach((b, i) => b.setAttribute('aria-pressed', String(input.value.trim() === EXAMPLES[i])));
+    const opening = !ready && mode === 'both' && input.value === EXAMPLES[0];
+    const used = ready || opening ? mode : 'words';
+    const result: Answer = empty ? { hits: [], found: 'none' } : opening ? OPENING : search.search(input.value, used, SHOWN);
+    const { hits, found } = result;
+    const before = new Map([...rows].map(([n, el]) => [n, el.isConnected ? el.offsetTop : null]));
+    const chosen = hits.find((hit) => hit.passage.page === picked) ?? (found === 'none' ? null : hits[0]!);
+    if (!chosen || chosen.passage.page !== picked) picked = null;
+
+    list.replaceChildren(
+      ...hits.map((hit) => {
+        const el = row(hit);
+        const [words, meaning] = el.querySelectorAll<HTMLElement>('.gauge');
+        words!.querySelector('i')!.style.setProperty('--v', hit.words.toFixed(3));
+        meaning!.querySelector('i')!.style.setProperty('--v', hit.meaning.toFixed(3));
+        words!.classList.toggle('unused', used === 'meaning');
+        meaning!.classList.toggle('unused', used === 'words');
+        el.setAttribute('aria-current', String(hit === chosen));
+        return el;
+      }),
+    );
+    for (const { passage } of hits) {
+      const el = rows.get(passage.page)!;
+      const was = before.get(passage.page);
+      if (was != null && was !== el.offsetTop && !calm()) el.animate({ transform: [`translateY(${was - el.offsetTop}px)`, 'none'] }, { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+
+    [verdict.textContent, why.textContent] = tell(result, empty, used);
+    if (chosen) show(marked(chosen), chosen.passage.page);
+    else show(h('div', { class: 'leaf blank' }, h('p', {}, empty ? 'The page with the answer opens here.' : 'No page opens, because none fits.')), 0);
+  }
+
+  ask();
+  whenNear(root, async () => {
+    try {
+      search = new ManualSearch(manual, await loadVectors());
+      ready = true;
+      ask();
+    } catch {
+      // Without that table it still finds pages, by counting words.
+      by('words');
+      modes.forEach((b) => (b.disabled = b.getAttribute('aria-pressed') === 'false'));
+      ask();
+    }
+  });
+}
+
+/** What it found, and how, in two short sentences. */
+function tell({ found, hits: [best] }: Answer, empty: boolean, mode: Mode): [string, string] {
+  if (empty) return ['Ask the manual something.', ''];
+  if (mode === 'words') return [best ? `Page ${best.passage.page} shares the most words.` : 'No page has those words.', ''];
+  if (!best || found === 'none') return [mode === 'both' ? 'The manual doesn’t cover that.' : 'No page is close in meaning.', best ? 'These come closest, but not close enough.' : ''];
+  const { page } = best.passage;
+  const near = best.links.find((l) => !l.same && l.strength >= CLOSE);
+  const how = best.links.some((l) => l.same && /\d/.test(l.asked)) ? 'It has that exact code.' : near ? `It matched “${near.asked}” to “${near.found}”.` : '';
+  if (mode === 'meaning') return [`Page ${page} is the closest in meaning.`, how];
+  return [found === 'yes' ? `It’s on page ${page}.` : `Not sure. Page ${page} is the closest.`, how];
 }

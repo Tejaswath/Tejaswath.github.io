@@ -17,6 +17,10 @@ export interface Link {
 export interface Hit {
   passage: Passage;
   score: number;
+  /** How much of the question is on the page, from 0 to 1. Rare words count for more. */
+  words: number;
+  /** How close the two are in meaning, from 0 to 1. */
+  meaning: number;
   links: Link[];
 }
 
@@ -164,9 +168,10 @@ export class ManualSearch {
       .map((d, i): Hit => {
         const links = this.lineUp(asked, d);
         const fit = links.reduce((sum, l, k) => sum + (Math.max(0, l.strength - RELATED) / (1 - RELATED)) * weights[k]!, 0) / total;
+        const shared = links.reduce((sum, l, k) => sum + (l.same ? weights[k]! : 0), 0) / total;
         const code = links.some((l) => l.same && /\d/.test(l.asked));
         const score = mode === 'words' ? lexical[i]! : mode === 'meaning' ? semantic[i]! : semantic[i]! + 0.35 * fit + (code ? 1 : 0);
-        return { passage: d.passage, score, links };
+        return { passage: d.passage, score, words: shared, meaning: Math.max(0, semantic[i]!), links };
       })
       .filter((h) => h.score > 0)
       .sort((a, b) => b.score - a.score)

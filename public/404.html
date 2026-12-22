@@ -6,14 +6,20 @@
     <title>Page not found, Tejaswath Barla</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <style>
-      :root { --page: #fff; --ink: #0f1520; --soft: #55606f; color-scheme: light; }
-      :root[data-theme='dark'] { --page: #0b0f16; --ink: #edf1f6; --soft: #a3afbf; color-scheme: dark; }
-      body { margin: 0; min-height: 100vh; display: grid; place-content: center start; gap: 14px; padding: 0 max(20px, 7vw); box-sizing: border-box; background: var(--page); color: var(--soft); font: 400 18px/1.6 'Segoe UI', system-ui, sans-serif; }
-      h1 { margin: 0; color: var(--ink); font: 400 clamp(34px, 5vw, 64px) / 1.05 Georgia, serif; letter-spacing: -0.02em; }
+      :root { --page: #fcfcfb; --ink: #161615; --soft: #5c5c57; color-scheme: light; }
+      :root[data-theme='dark'] { --page: #131312; --ink: #eeeeeb; --soft: #a6a6a0; color-scheme: dark; }
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center start; gap: 14px; padding: 0 max(20px, 7vw); box-sizing: border-box; background: var(--page); color: var(--soft); font: 400 18px/1.6 system-ui, sans-serif; }
+      h1 { margin: 0; color: var(--ink); font-size: clamp(34px, 5vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; }
       p { margin: 0; }
-      a { color: var(--ink); text-underline-offset: 0.24em; }
+      a { color: var(--ink); text-underline-offset: 0.26em; }
     </style>
-    <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+    <script>
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        document.documentElement.dataset.theme = theme === 'light' || theme === 'dark' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <h1>This page doesn’t exist</h1>

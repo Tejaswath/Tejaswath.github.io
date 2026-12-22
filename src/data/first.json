@@ -1,0 +1,110 @@
+{
+  "question": "thunder hit the station",
+  "found": "yes",
+  "hits": [
+    {
+      "page": 39,
+      "score": 0.518,
+      "words": 0,
+      "meaning": 0.475,
+      "links": [
+        {
+          "asked": "thunder",
+          "found": "lightning",
+          "same": false,
+          "strength": 0.483
+        },
+        {
+          "asked": "hit",
+          "found": "strike",
+          "same": false,
+          "strength": 0.432
+        },
+        {
+          "asked": "station",
+          "found": "fuse",
+          "same": false,
+          "strength": 0.191
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "score": 0.285,
+      "words": 0.262,
+      "meaning": 0.194,
+      "links": [
+        {
+          "asked": "thunder",
+          "found": "channel",
+          "same": false,
+          "strength": 0.344
+        },
+        {
+          "asked": "hit",
+          "found": "calling",
+          "same": false,
+          "strength": 0.112
+        },
+        {
+          "asked": "station",
+          "found": "station",
+          "same": true,
+          "strength": 1
+        }
+      ]
+    },
+    {
+      "page": 36,
+      "score": 0.236,
+      "words": 0,
+      "meaning": 0.236,
+      "links": [
+        {
+          "asked": "thunder",
+          "found": "storm",
+          "same": false,
+          "strength": 0.295
+        },
+        {
+          "asked": "hit",
+          "found": "take",
+          "same": false,
+          "strength": 0.259
+        },
+        {
+          "asked": "station",
+          "found": "passes",
+          "same": false,
+          "strength": 0.113
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "score": 0.206,
+      "words": 0,
+      "meaning": 0.206,
+      "links": [
+        {
+          "asked": "thunder",
+          "found": "noise",
+          "same": false,
+          "strength": 0.147
+        },
+        {
+          "asked": "hit",
+          "found": "grinding",
+          "same": false,
+          "strength": 0.248
+        },
+        {
+          "asked": "station",
+          "found": "overnight",
+          "same": false,
+          "strength": 0.268
+        }
+      ]
+    }
+  ]
+}

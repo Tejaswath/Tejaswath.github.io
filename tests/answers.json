@@ -1,0 +1,353 @@
+[
+ {
+  "text": "Backend Developer\nWe are building the next version of our payment platform and need another developer in the team. You will design APIs, review code and take part in the on-call rota.\n\nWho you are\nYou have at least 3 years of experience with Java or Kotlin and like working close to the product. You know SQL well and have run services in the cloud.\n\nWhat we offer\nA pension plan, five weeks of holiday and time set aside for learning. New colleagues get a mentor for the first months.\n\nGood to know\nWe work in English, but you will talk to customers every week, so you need to be fluent in Swedish. Apply by 31 January 2027.",
+  "answer": {
+   "swedish": true,
+   "citizenship": false,
+   "clearance": false,
+   "years": 3,
+   "stage": "mid",
+   "visa": null,
+   "deadline": "2027-01-31",
+   "language": "en"
+  }
+ },
+ {
+  "text": "Junior Software Engineer\nJoin a team of six that builds tools for hospitals. You will write TypeScript and Python, and work side by side with a colleague from day one.\n\nWhat we look for\nA degree in computer science or something similar. 0-2 years of experience is fine, and so is a good side project. We work in English.\n\nHow we work\nTwo days a week in the office, the rest is up to you. Everyone reviews code, also people who are new.\n\nWhat you get\nWe offer visa support and relocation assistance. Application deadline: 15 January 2027.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": 0,
+   "stage": "junior",
+   "visa": "yes",
+   "deadline": "2027-01-15",
+   "language": "en"
+  }
+ },
+ {
+  "text": "Systemutvecklare, C++\nVi söker dig som vill utveckla mjukvara för system som används varje dag. Du jobbar i ett litet team och har nära till både testare och användare.\n\nVi vill att du har\nMinst fem års erfarenhet av utveckling i C++ eller liknande. Du uttrycker dig väl på svenska i tal och skrift.\n\nVi erbjuder\nFlexibla arbetstider, friskvårdsbidrag och tid för egen utveckling. Du får en fadder de första månaderna.\n\nOm anställningen\nSvenskt medborgarskap är ett krav, och en säkerhetsprövning görs innan du börjar. Sista ansökningsdag är 2027-02-10.",
+  "answer": {
+   "swedish": true,
+   "citizenship": true,
+   "clearance": true,
+   "years": 5,
+   "stage": "senior",
+   "visa": "no",
+   "deadline": "2027-02-10",
+   "language": "sv"
+  }
+ },
+ {
+  "text": "Software Developer\nNo prior experience required, we train you. We sponsor visas.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": 0,
+   "stage": "unknown",
+   "visa": "yes",
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Mjukvaruutvecklare\nIngen tidigare erfarenhet krävs. Du är nyutexaminerad civilingenjör.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": 0,
+   "stage": "graduate",
+   "visa": null,
+   "deadline": null,
+   "language": "sv"
+  }
+ },
+ {
+  "text": "SAP Consultant\n6–10 years of relevant SAP domain experience. Flytande svenska.",
+  "answer": {
+   "swedish": true,
+   "citizenship": false,
+   "clearance": false,
+   "years": 6,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Senior Backend Engineer\nMentor junior developers. You bring four (4) years of experience or more.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": 4,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Staff Software Engineer, Platform\nWork with junior engineers across the company.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Forskningsingenjör\nVi söker dig som vill bygga mjukvara. Det kan förekomma att en anställning vid universitetet är placerad i säkerhetsklass. Om så är fallet för just denna anställning görs en säkerhetsprövning innan du börjar. Vi har kaffe.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "unknown",
+   "visa": null,
+   "deadline": null,
+   "language": "sv"
+  }
+ },
+ {
+  "text": "Systemingenjör\nTjänsten är placerad i säkerhetsklass 2 och registerkontroll görs.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": true,
+   "years": null,
+   "stage": "unknown",
+   "visa": "no",
+   "deadline": null,
+   "language": "sv"
+  }
+ },
+ {
+  "text": "Data Engineer\nYou must have a valid work permit. We are unable to sponsor visas. Three years of experience with Spark.",
+  "answer": {
+   "swedish": false,
+   "citizenship": true,
+   "clearance": false,
+   "years": 3,
+   "stage": "mid",
+   "visa": "no",
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Frontend Developer\nWe cannot offer visa sponsorship at this time. Applications close on January 3rd.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "unknown",
+   "visa": "no",
+   "deadline": "2027-01-03",
+   "language": "en"
+  }
+ },
+ {
+  "text": "Graduate Programme, Technology\nFor recent graduates. Relocation support is offered. Apply before 3 March.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "graduate",
+   "visa": "relocation",
+   "deadline": "2027-03-03",
+   "language": "en"
+  }
+ },
+ {
+  "text": "Trainee, mjukvara\nEtt traineeprogram för dig som vill lära dig. Ansök senast den 14 februari 2027.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "trainee",
+   "visa": null,
+   "deadline": "2027-02-14",
+   "language": "sv"
+  }
+ },
+ {
+  "text": "Utvikler\nVi søker deg som ønsker å jobbe med oss og ikke er redd for ansvar. Stillingen blir en del av våre team og jeg gleder meg.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "unknown",
+   "visa": null,
+   "deadline": null,
+   "language": "no"
+  }
+ },
+ {
+  "text": "Ohjelmistokehittäjä\nTeam.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "unknown",
+   "visa": null,
+   "deadline": null,
+   "language": "fi"
+  }
+ },
+ {
+  "text": "Backend Developer\nMinst 5 års erfarenhet av backendutveckling. God svenska i tal och skrift.",
+  "answer": {
+   "swedish": true,
+   "citizenship": false,
+   "clearance": false,
+   "years": 5,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Backend Developer\n2+ years of experience, or more than 7 years if you have no degree.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": 2,
+   "stage": "junior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Platform Engineer\nYou have extensive experience from running Kubernetes. A mid-level engineer is fine too.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Software Engineer\nThis is an entry level position. Security clearance is not needed but security vetting may happen.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": true,
+   "years": null,
+   "stage": "graduate",
+   "visa": "no",
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Utvecklare\nDu har lång erfarenhet av Java. Kundens svenska kontor ligger nära. Osvenska idéer välkomnas.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "sv"
+  }
+ },
+ {
+  "text": "Machine Learning Engineer\nYou will lead small projects, learn from experienced engineers and become an expert in evaluation.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "unknown",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Product Developer\nWe help you with your visa and work permit. Swedish is a plus. EU citizenship is not a must.",
+  "answer": {
+   "swedish": false,
+   "citizenship": true,
+   "clearance": false,
+   "years": null,
+   "stage": "unknown",
+   "visa": "no",
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Embedded Developer\nSwedish language skills are required. Minimum 2 years. Closing date: 2027-13-40.",
+  "answer": {
+   "swedish": true,
+   "citizenship": false,
+   "clearance": false,
+   "years": 2,
+   "stage": "junior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Developer\nMåste tala svenska. Tio års erfarenhet, eller en erfarenhet som liknar det.",
+  "answer": {
+   "swedish": true,
+   "citizenship": false,
+   "clearance": false,
+   "years": 10,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "sv"
+  }
+ },
+ {
+  "text": "Junior Developer\nCitizenship is required for some projects.   Three   years   of   experience is a bonus.",
+  "answer": {
+   "swedish": false,
+   "citizenship": true,
+   "clearance": false,
+   "years": 3,
+   "stage": "junior",
+   "visa": "no",
+   "deadline": null,
+   "language": "en"
+  }
+ },
+ {
+  "text": "Architect\nBuild things.",
+  "answer": {
+   "swedish": false,
+   "citizenship": false,
+   "clearance": false,
+   "years": null,
+   "stage": "senior",
+   "visa": null,
+   "deadline": null,
+   "language": "en"
+  }
+ }
+]

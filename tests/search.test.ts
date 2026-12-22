@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import first from '../src/data/first.json';
 import { manual } from '../src/data/manual';
 import { ManualSearch, type Mode, stem } from '../src/lib/search';
 import { vectorsFrom } from '../src/lib/vectors';
@@ -10,10 +11,13 @@ const vectors = vectorsFrom(file('words.txt').toString('utf8').split('\n'), new 
 const search = new ManualSearch(manual, vectors);
 const firstRight = (set: [string, number][], mode: Mode) => set.filter(([q, page]) => search.search(q, mode).hits[0]?.passage.page === page).length;
 
+const page = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
 describe('manual search', () => {
   it('puts the right page first for 28 of 30 questions kept aside, more than words or meaning alone', () => {
     expect(heldOut).toHaveLength(30);
     expect((['words', 'meaning', 'both'] as const).map((mode) => firstRight(heldOut, mode))).toEqual([21, 23, 28]);
+    expect(page).toContain('28 of 30 test questions. Words alone get 21, and meaning alone 23.');
   });
 
   it('puts the right page in the top three for nearly every question', () => {
@@ -29,10 +33,32 @@ describe('manual search', () => {
     expect(search.search('error 11').hits[0]!.passage.page).toBe(21);
   });
 
+  // The page opens with this answer. After a change to the search, `npx vitest run -u` writes it again.
+  it('opens with the same answer the search gives', async () => {
+    const short = (n: number) => Number(n.toFixed(3));
+    const { found, hits } = search.search(first.question, 'both', 4);
+    const answer = { question: first.question, found, hits: hits.map(({ passage, score, words, meaning, links }) => ({ page: passage.page, score: short(score), words: short(words), meaning: short(meaning), links: links.map((l) => ({ ...l, strength: short(l.strength) })) })) };
+    await expect(`${JSON.stringify(answer, null, 2)}\n`).toMatchFileSnapshot('../src/data/first.json');
+  });
+
   it('says so when the manual has no answer', () => {
     const refused = [...uncovered.tuned, ...uncovered.heldOut].filter((q) => search.search(q).found !== 'yes').length;
     expect(refused).toBeGreaterThanOrEqual(19);
     expect(search.search('how do I make coffee?').found).toBe('none');
+  });
+
+  it('shows how much of the question is on each page', () => {
+    expect(search.search('E07').hits[0]!.words).toBe(1);
+    expect(search.search('thunder hit the station').hits[0]).toMatchObject({ passage: { page: 39 }, words: 0 });
+    for (const { words, meaning } of search.search('how do I make coffee', 'both', manual.length).hits) {
+      expect(words).toBeLessThan(0.5);
+      expect(meaning).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('needs both searches: words miss the thunder, and meaning is not sure about the code', () => {
+    expect(search.search('thunder hit the station', 'words').hits[0]!.passage.page).not.toBe(39);
+    expect((['meaning', 'both'] as const).map((mode) => search.search('E07', mode).found)).toEqual(['close', 'yes']);
   });
 
   it('shows which words it lined up', () => {

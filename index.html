@@ -4,8 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tejaswath Barla, AI software engineer</title>
-    <meta name="description" content="AI software engineer. I build search tools, AI agents and the web apps around them." />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="AI software engineer. I build AI products end to end: the data, the models, the evaluation and the app people use." />
+    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://tejaswath.github.io/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png" />
@@ -13,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tejaswath.github.io/" />
     <meta property="og:title" content="Tejaswath Barla, AI software engineer" />
-    <meta property="og:description" content="I build search tools, AI agents and the web apps around them." />
+    <meta property="og:description" content="I build AI products end to end: the data, the models, the evaluation and the app people use." />
     <meta property="og:image" content="https://tejaswath.github.io/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tejaswath Barla, AI software engineer, above a picture of SweJobs on a map at night" />
+    <meta property="og:image:alt" content="Tejaswath Barla, AI software engineer, beside a portrait photo" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -25,6 +26,7 @@
         "@type": "Person",
         "name": "Tejaswath Barla",
         "url": "https://tejaswath.github.io/",
+        "image": "https://tejaswath.github.io/me.webp",
         "jobTitle": "AI Software Engineer",
         "alumniOf": [
           { "@type": "CollegeOrUniversity", "name": "Blekinge Institute of Technology" },
@@ -34,10 +36,16 @@
       }
     </script>
     <script>
-      // Before the first paint, so a saved dark theme never flashes white.
-      document.documentElement.classList.add('js');
-      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+      // Before the first paint, so the page never flashes in the wrong colours.
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        root.classList.add('js');
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+      })();
     </script>
+    <link rel="preload" href="/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
@@ -58,121 +66,135 @@
 
     <main>
       <section class="hero" aria-label="Introduction">
-        <h1>AI software engineer</h1>
         <div class="intro">
-          <p>I build search tools, AI agents and the web apps around them.</p>
+          <h1>AI software engineer</h1>
+          <p class="lead">I build AI products end to end: the data, the models, the evaluation and the app people use.</p>
           <p class="links">
             <a href="mailto:tejaswath009@gmail.com">Email</a>
             <a href="https://github.com/Tejaswath">GitHub</a>
             <a href="https://www.linkedin.com/in/tejaswath-barla-6752431b8">LinkedIn</a>
           </p>
         </div>
+        <img class="me" src="/me.webp" width="640" height="800" alt="Tejaswath Barla, smiling, in a black winter jacket." fetchpriority="high" />
       </section>
 
-      <section class="project" id="work" aria-labelledby="swejobs-title">
-        <div class="night" id="night">
-          <picture class="off">
-            <source media="(max-width: 700px)" srcset="/map/lights-off-tall.webp" />
-            <img src="/map/lights-off.webp" width="2480" height="1320" alt="" fetchpriority="high" />
-          </picture>
-          <picture class="on">
-            <source media="(max-width: 700px)" srcset="/map/lights-on-tall.webp" />
-            <img src="/map/lights-on.webp" width="2480" height="1320" alt="" />
-          </picture>
-          <a class="window" href="https://swejobs.vercel.app">
-            <span class="address">swejobs.vercel.app</span>
-            <picture>
-              <source media="(max-width: 700px)" srcset="/shots/swejobs-phone.webp" width="780" height="1688" />
-              <img class="by-day" src="/shots/swejobs.webp" width="1920" height="1216" alt="The SweJobs home page: “Software jobs in Sweden you can actually apply to”, beside a list of the newest roles." />
-            </picture>
-            <picture>
-              <source media="(max-width: 700px)" srcset="/shots/swejobs-phone-dark.webp" width="780" height="1688" />
-              <img class="by-night" src="/shots/swejobs-dark.webp" width="1920" height="1216" loading="lazy" alt="The SweJobs home page in its dark theme." />
-            </picture>
-          </a>
-          <p class="note">Each light is an open job.</p>
-        </div>
-        <div class="split">
+      <section class="project wide" id="work" aria-labelledby="swejobs-title">
+        <div class="about">
           <h2 id="swejobs-title">SweJobs</h2>
           <div class="text">
-            <p>A job board for software roles in Sweden. It checks every ad for requirements such as fluent Swedish, citizenship or years of experience, and shows junior-friendly roles first.</p>
+            <p>A job board for software roles in Sweden. It reads every ad, leaves out the ones that need fluent Swedish, citizenship or a security clearance, and puts junior roles first.</p>
             <p>New ads come in every three hours from Sweden’s public job API and more than 300 company career pages.</p>
             <p class="made">Python, React, TypeScript, PostgreSQL, Supabase</p>
             <p class="links">
               <a href="https://swejobs.vercel.app">Open SweJobs</a>
               <a href="https://github.com/Tejaswath/swejobs">Code on GitHub</a>
             </p>
-            <details>
-              <summary>How it works</summary>
-              <ul>
-                <li>A Python worker reads official public feeds only: the job API of Sweden’s employment service, Arbeitnow, and company boards on Teamtailor, Greenhouse, Lever, Ashby, Workday and SmartRecruiters.</li>
-                <li>It reads each ad, in Swedish or English, for deadlines, years of experience, language, citizenship and visa sponsorship, and merges duplicates.</li>
-                <li>Signed-in users can track their applications and save jobs from other sites with a Chrome extension.</li>
-                <li>Applications, CVs and contacts are private to each user. The database enforces it, not only the app.</li>
-              </ul>
-            </details>
+          </div>
+        </div>
+        <div class="bench" id="swejobs">
+          <div class="tools" role="tablist" aria-label="SweJobs">
+            <button type="button" role="tab" id="flow-tab" aria-controls="flow" aria-selected="true">How it works</button>
+            <button type="button" role="tab" id="reader-tab" aria-controls="reader" aria-selected="false" tabindex="-1">Try it<span class="extra"> on an ad</span></button>
+            <button type="button" role="tab" id="app-tab" aria-controls="app" aria-selected="false" tabindex="-1">The app</button>
+          </div>
+          <div class="panels">
+            <div class="panel flow" role="tabpanel" id="flow" aria-labelledby="flow-tab"></div>
+            <div class="panel reader" role="tabpanel" id="reader" aria-labelledby="reader-tab" data-off></div>
+            <div class="panel app" role="tabpanel" id="app" aria-labelledby="app-tab" data-off>
+              <a href="https://swejobs.vercel.app">
+                <picture>
+                  <source media="(max-width: 700px)" srcset="/shots/swejobs-phone.webp" width="780" height="1688" />
+                  <img class="by-day" src="/shots/swejobs.webp" width="1920" height="1216" loading="lazy" alt="The SweJobs home page: “Software jobs in Sweden you can actually apply to”, beside a list of the newest roles." />
+                </picture>
+                <picture>
+                  <source media="(max-width: 700px)" srcset="/shots/swejobs-phone-dark.webp" width="780" height="1688" />
+                  <img class="by-night" src="/shots/swejobs-dark.webp" width="1920" height="1216" loading="lazy" alt="The SweJobs home page in its dark theme." />
+                </picture>
+              </a>
+              <div class="explain"><p>A picture from December 2026. The site itself has today’s ads.</p><a class="press" href="https://swejobs.vercel.app">Open SweJobs</a></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="project row" id="manuals" aria-labelledby="manuals-title">
+      <section class="project" id="manuals" aria-labelledby="manuals-title">
         <div class="text">
           <h2 id="manuals-title">Search for service manuals</h2>
-          <p>My work at Syft Technologies. Field service engineers type a symptom, an error code or a task, and get the right section of the technical manuals, linked to the exact page.</p>
-          <p>When the manuals don’t cover a question, it says so.</p>
-          <details>
-            <summary>How it works</summary>
-            <ul>
-              <li>Keyword search and semantic search each find candidates, then a reranking model puts the best sections first.</li>
-              <li>It reads tables too, and pictures with a local vision model.</li>
-              <li>I also wrote the evaluation protocol, which compares frontier models with smaller ones that run locally.</li>
-              <li>The small version on this page follows the same steps and runs in your browser.</li>
-            </ul>
-          </details>
+          <p>My work at Syft Technologies. Field service engineers type a symptom, an error code or a task, and get the right section of the technical manuals, linked to the exact page. When the manuals don’t cover a question, it says so.</p>
+          <p>It looks for matching words and for matching meaning, then a reranking model puts the best sections first. It reads tables too, and pictures with a local vision model.</p>
+          <p>I also wrote the evaluation protocol, which compares frontier models with smaller ones that run locally.</p>
         </div>
         <figure>
-          <div class="panel desk" id="desk"></div>
-          <figcaption>A small version to try. The lighthouse manual is made up.</figcaption>
+          <div class="bench" id="desk"></div>
+          <figcaption>A small version to try, on a made-up manual for a lighthouse. Searching both ways, it puts the right page first for 28 of 30 test questions. Words alone get 21, and meaning alone 23.</figcaption>
         </figure>
       </section>
 
-      <section class="project row" id="carbon" aria-labelledby="carbon-title">
+      <section class="project" id="carbon" aria-labelledby="carbon-title">
         <div class="text">
           <h2 id="carbon-title">Carbon-Aware Compute Advisor</h2>
           <p>An agent that chooses where a heavy computing job should run. If the local power grid is over its carbon limit, it finds a cleaner region in the Nordics and asks a manager before moving the job.</p>
+          <p>A decision that waits for a manager is saved in the database, so it survives a restart.</p>
           <p class="made">Python, LangGraph, FastAPI, PostgreSQL, Azure</p>
           <p class="links"><a href="https://github.com/Tejaswath/carbon-aware-advisor">Code on GitHub</a></p>
-          <details>
-            <summary>How it works</summary>
-            <ul>
-              <li>LangGraph runs the steps. A decision that waits for a manager is saved in PostgreSQL, so it survives a server restart.</li>
-              <li>The OpenAI API writes a short summary of each decision. If it isn’t available, a template is used instead.</li>
-              <li>Decisions and estimated emissions can be exported as CSV.</li>
-            </ul>
-          </details>
         </div>
         <figure>
-          <div class="panel advisor" id="advisor"></div>
-          <figcaption>A small version of the approval step, with the project’s demo numbers.</figcaption>
+          <div class="bench" id="advisor"></div>
+          <figcaption>The agent’s own steps, with the project’s demo numbers. Move the limit to change what it does.</figcaption>
         </figure>
       </section>
 
       <section class="project" id="thesis" aria-labelledby="thesis-title">
-        <div class="split">
+        <div class="text">
           <h2 id="thesis-title">Master’s thesis</h2>
-          <div class="text">
-            <p>I compared CNN and Transformer models that mark which buildings changed between two aerial photos of the same place.</p>
-            <p>BIT, a Transformer, scored 0.737 IoU, where 1 is a perfect match. EfficientNet-B0, a CNN, scored 0.718 with 64% fewer parameters. On a dataset they weren’t trained on, the scores collapsed.</p>
-            <p class="made">Python, PyTorch</p>
-            <p class="links"><a href="https://bth.diva-portal.org/smash/record.jsf?pid=diva2:2054014">Thesis on DiVA</a></p>
-          </div>
+          <p>I compared models that mark which buildings changed between two aerial photos of the same place, from classic machine learning to a Transformer.</p>
+          <p>The Transformer, BIT, came first with a score of 0.737. EfficientNet-B0, a much smaller network, got 0.718 with 64% fewer parameters.</p>
+          <p>Then I tried the smaller one on a city it had never seen, and it found almost nothing. A good test score didn’t mean it would work somewhere else.</p>
+          <p class="made">Python, PyTorch, scikit-learn</p>
+          <p class="links"><a href="https://bth.diva-portal.org/smash/record.jsf?pid=diva2:2054014">Thesis on DiVA</a></p>
         </div>
         <figure>
-          <div class="pair" id="pair">
-            <img src="/photos/harbour-2026.webp" srcset="/photos/harbour-2026-small.webp 1200w, /photos/harbour-2026.webp 2400w" sizes="(max-width: 1368px) 91vw, 1240px" width="2400" height="1350" loading="lazy" decoding="async" alt="The same peninsula in 2026, filled with city blocks, streets and parks." />
-            <img class="before" src="/photos/harbour-2009.webp" srcset="/photos/harbour-2009-small.webp 1200w, /photos/harbour-2009.webp 2400w" sizes="(max-width: 1368px) 91vw, 1240px" width="2400" height="1350" loading="lazy" decoding="async" alt="Jätkäsaari in Helsinki from above in 2009: an empty container harbour." />
+          <div class="bench" id="models">
+            <div class="tools" role="tablist" aria-label="Thesis">
+              <button type="button" role="tab" id="task-tab" aria-controls="task" aria-selected="true">The task</button>
+              <button type="button" role="tab" id="scores-tab" aria-controls="scores" aria-selected="false" tabindex="-1">The results</button>
+            </div>
+            <div class="panels">
+              <div class="panel task" role="tabpanel" id="task" aria-labelledby="task-tab">
+                <div class="pair" id="pair">
+                  <picture>
+                    <source type="image/avif" srcset="/photos/city-2016-small.avif 800w, /photos/city-2016.avif 1500w" sizes="(max-width: 1000px) 92vw, 820px" />
+                    <img src="/photos/city-2016.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The same place in 2016: streets and hundreds of houses where the airfield was." />
+                  </picture>
+                  <picture>
+                    <source type="image/avif" srcset="/photos/city-2011-small.avif 800w, /photos/city-2011.avif 1500w" sizes="(max-width: 1000px) 92vw, 820px" />
+                    <img class="before" src="/photos/city-2011.webp" width="1200" height="750" loading="lazy" decoding="async" alt="An old airfield from above in 2011: grass and one long runway." />
+                  </picture>
+                </div>
+                <p class="source">Christchurch in New Zealand in 2011 and 2016, the city of the last test. Drag to compare. Photos from the public archive, not from the dataset.</p>
+              </div>
+              <div class="panel scores" role="tabpanel" id="scores" aria-labelledby="scores-tab" data-off>
+                <table>
+                  <caption>How well each model marked the changed buildings. 1 is a perfect match.</caption>
+                  <tbody>
+                    <tr class="best"><th scope="row">BIT, a Transformer</th><td style="--v: 0.737">0.737</td></tr>
+                    <tr class="best"><th scope="row">EfficientNet-B0, pretrained</th><td style="--v: 0.718">0.718</td></tr>
+                    <tr><th scope="row">EfficientNet-B0, from scratch</th><td style="--v: 0.55">0.550</td></tr>
+                    <tr><th scope="row">Random forest</th><td style="--v: 0.397">0.397</td></tr>
+                    <tr><th scope="row">k-nearest neighbours</th><td style="--v: 0.368">0.368</td></tr>
+                    <tr><th scope="row">Decision tree</th><td style="--v: 0.314">0.314</td></tr>
+                    <tr><th scope="row">Logistic regression</th><td style="--v: 0.157">0.157</td></tr>
+                    <tr><th scope="row">Support vector machine</th><td style="--v: 0.138">0.138</td></tr>
+                  </tbody>
+                  <tbody class="away">
+                    <tr><th scope="rowgroup" colspan="2">In a city it had never seen</th></tr>
+                    <tr><th scope="row">EfficientNet-B0, pretrained</th><td style="--v: 0.0036">0.004</td></tr>
+                  </tbody>
+                </table>
+                <p class="source">Intersection over union on LEVIR-CD, photos of suburbs in the US. The last row is WHU-CD, from Christchurch in New Zealand.</p>
+              </div>
+            </div>
           </div>
-          <figcaption>Drag to compare. New buildings are outlined from the City of Helsinki’s records, not by my models.</figcaption>
         </figure>
       </section>
 
@@ -218,7 +240,7 @@
     </main>
 
     <footer class="foot">
-      <p>Aerial photos and building records: City of Helsinki, CC BY 4.0. <a href="/credits.txt">All credits</a></p>
+      <p>Aerial photos: Toitū Te Whenua Land Information New Zealand and Christchurch City Council, CC BY 4.0. <a href="/credits.txt">All credits</a></p>
     </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
