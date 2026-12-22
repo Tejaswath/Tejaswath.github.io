@@ -34,7 +34,7 @@ ol, ul { list-style: none; padding: 0; }
 ::selection { background: color-mix(in srgb, var(--blue) 30%, transparent); }
 
 h1, h2 { text-wrap: balance; }
-h1 { font-size: clamp(3rem, 7.1vw, 6.5rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
+h1 { font-size: clamp(2.25rem, 1rem + 4vw, 4.625rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.04em; }
 h2 { font-size: clamp(1.625rem, 0.9vw + 1.2rem, 2.05rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
 h3 { font-size: inherit; font-weight: 600; }
 
@@ -58,12 +58,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .theme path { fill: currentColor; transform-origin: 50% 50%; transition: rotate 0.3s ease-out; }
 .theme[aria-pressed='true'] path { rotate: 180deg; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 27.5vw, 22rem); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(1.5rem, 5svh, 4rem) var(--side) clamp(4.5rem, 12svh, 8rem); }
-.intro { display: grid; gap: clamp(1.5rem, 2.4vw, 2.125rem); }
-.intro h1 { max-width: 6.2em; }
+.hero { display: grid; grid-template-columns: clamp(7rem, 12vw, 10rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 3.2vw, 2.75rem); padding: clamp(1.5rem, 5svh, 4rem) var(--side) clamp(4.5rem, 12svh, 8rem); }
+.intro { display: grid; gap: clamp(1rem, 1.4vw, 1.25rem); }
 .lead { max-width: 25em; font-size: clamp(1.25rem, 0.7vw + 1.05rem, 1.625rem); line-height: 1.4; letter-spacing: -0.014em; }
 .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
-.me { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.me { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; outline: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); outline-offset: -1px; }
 
 /* Projects: words on the left, a working piece of the project on the right */
 .project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.75rem clamp(2.25rem, 4.4vw, 3.75rem); padding: 0 var(--side) var(--gap); scroll-margin-top: 2.5rem; }
@@ -301,7 +300,7 @@ html:not(.js) .pair .before { clip-path: inset(0 54% 0 0); }
 @media (max-width: 700px) {
   .extra { display: none; }
   .bar { padding-block: 0.625rem; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-bottom: 5rem; }
+  .hero { padding-bottom: 5rem; }
   .tools { gap: 0 1.25rem; padding-inline: 1rem; }
   .app { height: 33rem; }
   .flow .diagram { gap: 1.625rem 0.5rem; padding: 1.25rem 1rem; }
@@ -337,6 +336,16 @@ html:not(.js) .pair .before { clip-path: inset(0 54% 0 0); }
   .time li, .skills > div { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* On phones the photo sits beside the title, and the rest goes below both. */
+@media (max-width: 560px) {
+  .hero { grid-template: 'photo title' auto 'lead lead' auto 'links links' auto / clamp(4.5rem, 22.5vw, 5.5rem) minmax(0, 1fr); gap: 1.25rem 1rem; }
+  .me { grid-area: photo; }
+  .intro { display: contents; }
+  .intro h1 { grid-area: title; font-size: clamp(2rem, 10.5vw, 2.75rem); }
+  .intro .lead { grid-area: lead; }
+  .intro .links { grid-area: links; }
+}
+
 @media (max-width: 359px) {
   .flow .box { padding-inline: 0.4rem; }
   .flow .box:not([data-id='fetch'], [data-id='read'], [data-id='check'], [data-id='save']) { font-size: 0.8125rem; }
@@ -350,7 +359,7 @@ html:not(.js) .pair .before { clip-path: inset(0 54% 0 0); }
   body { font-size: 1rem; line-height: 1.5; }
   .bar nav, .skip, .bench, figcaption, .foot, .mail button, .project > figure { display: none !important; }
   .bar, .hero, .project, .facts, .contact { padding-inline: 0; }
-  .hero { grid-template-columns: minmax(0, 1fr) 3.4cm; padding-block: 0.4cm 0.9cm; }
+  .hero { grid-template-columns: 2.6cm minmax(0, 1fr); padding-block: 0.4cm 0.9cm; }
   h1 { font-size: 30pt; }
   .project, .contact { padding-bottom: 0.75cm; }
   .project, .about { grid-template-columns: minmax(0, 1fr); row-gap: 0.25cm; }
