@@ -1,0 +1,704 @@
+@import '@fontsource-variable/martian-mono/standard.css';
+@import '@fontsource-variable/familjen-grotesk/index.css';
+
+/* Registered, so everything drawn in the night colour changes together. */
+@property --night {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2d1829;
+}
+
+:root {
+  --mono: 'Martian Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --sans: 'Familjen Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --night: oklch(0.24 0.055 335);
+  --lamp: oklch(0.84 0.15 78);
+  --lamp-ink: oklch(0.22 0.05 60);
+  --edge: clamp(1.15rem, 4.4vw, 4.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  transition: --night 1.1s linear;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  --h: 335;
+  margin: 0;
+  color: oklch(0.945 0.014 var(--h));
+  font: 400 1.0625rem/1.6 var(--sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* As tall as the window ever gets, so it doesn't stretch when a phone hides its address bar. */
+#field {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+/* Everything readable sits above the field. */
+main,
+.bar,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+h2 {
+  font: 600 clamp(1.9rem, 1.1rem + 2.5vw, 3.35rem) / 1.04 var(--sans);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--lamp);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+a:hover {
+  color: var(--lamp);
+}
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Top bar */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.35rem var(--edge) 1.5rem;
+  background: linear-gradient(var(--night) 62%, transparent);
+  pointer-events: none;
+}
+.bar > * {
+  pointer-events: auto;
+}
+.bar a {
+  text-decoration: none;
+}
+.bar-name {
+  font-weight: 600;
+}
+.bar nav {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 2.1rem);
+}
+.bar nav a[aria-current] {
+  color: var(--lamp);
+}
+
+/* Scenes */
+.scene {
+  position: relative;
+  min-height: 100svh;
+  padding: 7rem var(--edge) 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 33rem) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-content: center;
+  color: oklch(0.945 0.014 var(--h));
+}
+.scene > * {
+  grid-column: 1;
+}
+.scene > .stage {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  min-height: 30rem;
+}
+.scene.flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
+}
+.scene.flip > * {
+  grid-column: 2;
+}
+.scene.flip > .stage {
+  grid-column: 1;
+}
+/* The picture runs behind everything here, so the text needs to sit on top of it. */
+.scene.wide > .stage {
+  grid-column: 1 / -1;
+  margin: 0 calc(var(--edge) * -1);
+}
+.scene.wide > :not(.stage) {
+  position: relative;
+  z-index: 1;
+}
+.scene.wide > .head {
+  grid-row: 1;
+}
+.scene.wide > .demo {
+  grid-row: 2;
+}
+.stage.spin {
+  cursor: grab;
+}
+.stage.spin:active {
+  cursor: grabbing;
+}
+.stage.drag {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.head > * + * {
+  margin-top: 1.05rem;
+}
+.head > h2 + * {
+  margin-top: 1.5rem;
+}
+.role,
+.stack {
+  color: oklch(0.81 0.03 var(--h));
+}
+.demo {
+  margin-top: 2rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  align-items: center;
+  margin-top: 1.4rem;
+}
+
+/* Hero */
+.hero {
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  column-gap: 0;
+  grid-template-rows: 1fr;
+  padding-top: 5.5rem;
+  padding-bottom: 4rem;
+  align-content: stretch;
+}
+.hero > .stage {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-height: 0;
+  height: min(66svh, 42vw);
+}
+.hero > .intro {
+  grid-column: 11 / -1;
+  grid-row: 1;
+  align-self: start;
+  margin-top: calc(min(66svh, 42vw) * 0.53);
+  padding-left: 1rem;
+}
+.hero h1 {
+  font: 800 14vw/0.9 var(--mono);
+}
+.field .hero h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lead {
+  font-size: clamp(1.35rem, 0.9rem + 1.35vw, 2.05rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.write {
+  margin-top: 1.7rem;
+  max-width: 22rem;
+}
+::placeholder {
+  color: oklch(0.66 0.04 var(--h));
+  opacity: 1;
+}
+
+.button,
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0.62rem 1.05rem 0.66rem;
+  font: 600 1rem/1.3 var(--sans);
+  color: var(--lamp-ink);
+  background: var(--lamp);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover,
+button:hover {
+  color: var(--lamp-ink);
+  background: oklch(0.91 0.12 84);
+}
+
+label {
+  display: block;
+  color: oklch(0.81 0.03 var(--h));
+}
+input[type='text'],
+input[type='search'] {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 2px solid oklch(0.6 0.05 var(--h));
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--lamp);
+  font: 500 1.0625rem/1.4 var(--mono);
+  font-stretch: 80%;
+}
+input[type='text']:focus,
+input[type='search']:focus {
+  outline: none;
+  border-color: var(--lamp);
+}
+
+/* Demo controls */
+.demo {
+  max-width: 33rem;
+}
+.demo > * + * {
+  margin-top: 1.1rem;
+}
+.demo h3 {
+  margin: 0;
+  font: 600 1.25rem/1.3 var(--sans);
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+button.plain {
+  padding: 0.2rem 0;
+  color: inherit;
+  background: none;
+  font-weight: 400;
+  font-size: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: oklch(0.6 0.05 var(--h));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+button.plain:hover {
+  color: var(--lamp);
+  text-decoration-color: var(--lamp);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 1.15rem;
+  color: oklch(0.81 0.03 var(--h));
+}
+.examples button {
+  color: oklch(0.945 0.014 var(--h));
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.4rem;
+}
+.choices legend {
+  float: left;
+  min-width: 2.9rem;
+  padding: 0;
+  margin-right: 1.4rem;
+  color: oklch(0.81 0.03 var(--h));
+}
+.choices label {
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices span {
+  display: block;
+  padding: 0.3rem 0 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.choices label:hover span {
+  color: var(--lamp);
+}
+.choices input:checked + span {
+  color: var(--lamp);
+  border-color: var(--lamp);
+}
+.choices input:focus-visible + span {
+  outline: 2px solid var(--lamp);
+  outline-offset: 4px;
+}
+
+.checks legend {
+  padding: 0;
+  color: oklch(0.81 0.03 var(--h));
+}
+.checks label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.28rem 0;
+  color: inherit;
+  cursor: pointer;
+}
+.checks label:hover {
+  color: var(--lamp);
+}
+.checks input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 2px solid oklch(0.66 0.05 var(--h));
+  color: var(--lamp-ink);
+  font: 800 0.95rem/1 var(--mono);
+  cursor: pointer;
+  translate: 0 0.16rem;
+}
+.checks input:checked {
+  border-color: var(--lamp);
+  background: var(--lamp);
+}
+.checks input:checked::before {
+  content: 'x' / '';
+  translate: 0 -0.08rem;
+}
+
+.slide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+.slide output {
+  font: 500 0.95em/1.75 var(--mono);
+  font-stretch: 80%;
+}
+input[type='range'] {
+  appearance: none;
+  flex: 1 0 100%;
+  width: 100%;
+  height: 2.2rem;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  background: oklch(0.6 0.05 var(--h));
+}
+input[type='range']::-moz-range-track {
+  height: 2px;
+  background: oklch(0.6 0.05 var(--h));
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.8rem;
+  height: 1.7rem;
+  margin-top: calc(1px - 0.85rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--lamp);
+}
+input[type='range']::-moz-range-thumb {
+  width: 0.8rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--lamp);
+}
+/* Only shown to people moving through the page by keyboard. */
+.marks:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.marks input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.3rem 0.4rem 0 0;
+  accent-color: var(--lamp);
+}
+.places span {
+  white-space: nowrap;
+}
+.places time {
+  font: 500 0.86em/1 var(--mono);
+  font-stretch: 80%;
+}
+.path {
+  padding: 0;
+  list-style: none;
+}
+.path li + li {
+  margin-top: 0.9rem;
+}
+.path span {
+  display: block;
+  color: oklch(0.81 0.03 var(--h));
+}
+.skills {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.4rem;
+}
+.skills dt {
+  color: oklch(0.81 0.03 var(--h));
+}
+
+.soft {
+  color: oklch(0.81 0.03 var(--h));
+}
+.verdict.red {
+  color: oklch(0.8 0.12 30);
+}
+.verdict.yellow {
+  color: var(--lamp);
+}
+
+.tip {
+  position: fixed;
+  z-index: 4;
+  max-width: 19rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  color: oklch(0.945 0.014 var(--h));
+  background: oklch(0.33 0.05 var(--h));
+  font-size: 0.97rem;
+  line-height: 1.35;
+  pointer-events: none;
+  visibility: hidden;
+}
+.tip.on {
+  visibility: visible;
+}
+
+.verdict {
+  min-height: 3.2em;
+}
+.pages {
+  padding: 0;
+  list-style: none;
+}
+.pages li {
+  color: oklch(0.81 0.03 var(--h));
+}
+.pages li + li {
+  margin-top: 1.2rem;
+}
+.pages li:first-child {
+  color: oklch(0.945 0.014 var(--h));
+}
+.pages .page {
+  margin-right: 0.6rem;
+  font: 500 0.86em/1 var(--mono);
+  font-stretch: 80%;
+}
+mark {
+  color: var(--lamp);
+  background: none;
+}
+.why {
+  color: oklch(0.81 0.03 var(--h));
+  font-size: 0.94em;
+}
+
+.mail a,
+footer a {
+  display: inline-block;
+  padding: 0.15rem 0;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--edge) 2rem;
+  color: oklch(0.81 0.03 335);
+}
+
+/* No JavaScript or no WebGL: no pictures, so the text takes the page and each section is a band of its own colour. */
+html:not(.field) :is(#field, .stage, .needs-field) {
+  display: none;
+}
+html:not(.field) .bar {
+  position: absolute;
+  background: none;
+}
+html:not(.field) .scene {
+  display: block;
+  min-height: 0;
+  padding: clamp(3.5rem, 9vw, 6.5rem) var(--edge);
+  background: oklch(0.25 0.045 var(--h));
+}
+html:not(.field) .scene > * {
+  max-width: 42rem;
+  margin: 0;
+}
+html:not(.field) .scene > * + * {
+  margin-top: 2rem;
+}
+html:not(.field) .hero {
+  padding-top: 8rem;
+}
+html:not(.field) .hero h1 {
+  max-width: none;
+  font-size: clamp(2.6rem, 9.4vw, 8.5rem);
+  line-height: 1.08;
+}
+html:not(.field) .hero > .intro {
+  padding-left: 0;
+}
+html:not(.field) footer {
+  padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media print {
+  html,
+  html:not(.field) .scene {
+    background: none;
+  }
+  #field,
+  .bar,
+  .stage,
+  .demo,
+  .write,
+  .button,
+  footer {
+    display: none !important;
+  }
+  .scene {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 1rem 0 !important;
+    break-inside: avoid;
+  }
+  .hero h1 {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    margin-bottom: 0.4em !important;
+    font-size: 2.4rem !important;
+    line-height: 1.3 !important;
+  }
+  .intro {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  * {
+    color: #000 !important;
+  }
+}
+
+@media (max-width: 61.99rem) {
+  .scene,
+  .scene.flip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 5.5rem var(--edge) 3rem;
+    align-content: start;
+  }
+  .scene > *,
+  .scene > .stage,
+  .scene.flip > *,
+  .scene.flip > .stage,
+  .scene.wide > .head,
+  .scene.wide > .stage,
+  .scene.wide > .demo,
+  .hero > .stage,
+  .hero > .intro {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .scene > .stage {
+    height: 58svh;
+    min-height: 22rem;
+    margin: 1.5rem calc(var(--edge) * -1) 0;
+  }
+  .hero > .stage {
+    height: 50svh;
+    min-height: 0;
+    margin: 0;
+  }
+  .hero > .intro {
+    margin-top: 1.5rem;
+    padding-left: 0;
+  }
+}
+
+/* Four links don't fit next to the name on a phone. The projects start right below, so those two can go. */
+@media (max-width: 30rem) {
+  .bar nav a:nth-child(-n + 2) {
+    display: none;
+  }
+}
